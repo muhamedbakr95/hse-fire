@@ -1,1 +1,5 @@
-test commit via editor
+# hse-fire
+
+صفحة فحص طفايات الحريق — v4.8
+الملف الأساسي: index.html
+البيانات في جوجل شيت، والصفحة بتكلمه من رابط Apps Script المنشور (JSONP).
