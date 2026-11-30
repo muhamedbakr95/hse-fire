@@ -143,10 +143,45 @@
     .areahead { background: none; border-bottom: 2px solid #333; break-after: avoid; }
     .qrcard { break-inside: avoid; page-break-inside: avoid; }
   }
+  /* تنبيهات فحص بافاريا */
+  #alerts { margin: 0 0 10px; }
+  .alb { border-radius: 10px; padding: 10px 12px; font-size: 13px; display: flex; align-items: center; gap: 8px; cursor: pointer; border: 1px solid rgba(0,0,0,.08); }
+  .alb .dot { width: 10px; height: 10px; border-radius: 50%; flex: 0 0 auto; }
+  .alb .grow { flex: 1 1 auto; font-weight: 600; line-height: 1.5; }
+  .alb .more { font-size: 12px; opacity: .8; white-space: nowrap; }
+  .alb.lvl-overdue { background: #F8D7DA; color: #7A1220; }
+  .alb.lvl-overdue .dot { background: #C62828; }
+  .alb.lvl-w1 { background: #FFD9CC; color: #8A1C00; }
+  .alb.lvl-w1 .dot { background: #E64A19; }
+  .alb.lvl-w2 { background: #FFE6B8; color: #7A3E00; }
+  .alb.lvl-w2 .dot { background: #EF9A00; }
+  .alb.lvl-w3 { background: #FFF3C4; color: #6B4A00; }
+  .alb.lvl-w3 .dot { background: #D4A800; }
+  .alb.lvl-note { background: #E3F0FA; color: #1F4E79; }
+  .alb.lvl-note .dot { background: #2F80C4; }
+  #alertList { display: none; margin-top: 8px; border: 1px solid #e3e3e3; border-radius: 10px; overflow: hidden; background: #fff; }
+  #alertList.open { display: block; }
+  #alertList .row { display: flex; align-items: center; gap: 8px; padding: 8px 10px; font-size: 12.5px; border-top: 1px solid #eee; }
+  #alertList .row:first-child { border-top: 0; }
+  #alertList .row .dot { width: 8px; height: 8px; border-radius: 50%; flex: 0 0 auto; }
+  #alertList .row .cd { font-weight: 700; font-family: ui-monospace, monospace; }
+  #alertList .row .dd { margin-inline-start: auto; font-weight: 600; white-space: nowrap; }
+  #alertList .row.overdue { background: #FDF1F2; }
+  #alertList .row .fixb { margin-inline-start: 6px; font-size: 11.5px; padding: 4px 8px; border-radius: 8px; border: 1px solid #1f4e79; background: #fff; color: #1f4e79; font-weight: 600; }
+  #alertFix { display: none; position: fixed; inset: 0; background: rgba(0,0,0,.45); z-index: 90; padding: 16px; overflow: auto; }
+  #alertFix .box { background: #fff; border-radius: 14px; padding: 16px; max-width: 420px; margin: 40px auto; }
+  #alertFix h3 { margin: 0 0 4px; font-size: 16px; }
+  #alertFix p { margin: 0 0 10px; font-size: 12.5px; color: #555; }
+  #alertFix label { display: block; font-size: 12.5px; font-weight: 600; margin: 10px 0 4px; }
+  #alertFix input, #alertFix textarea { width: 100%; box-sizing: border-box; padding: 8px; border: 1px solid #ccc; border-radius: 8px; font: inherit; }
+  #alertFix .acts { display: flex; gap: 8px; margin-top: 12px; }
+  #alertFix .acts button { flex: 1 1 0; padding: 10px; border-radius: 10px; font-weight: 700; }
+  #alertFix .acts .save { background: #1f4e79; color: #fff; border: 0; }
+  #alertFix .acts .cancel { background: #eee; border: 0; }
 </style>
 </head>
 <body>
-<header><img alt="Bericap" src="data:image/jpeg;base64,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" style="height:30px;width:auto;vertical-align:middle;margin-inline-end:10px;border-radius:4px;background:#fff;padding:2px">طفايات الحريق — فحص وإضافة <span class="ver">v4.9</span></header>
+<header><img alt="Bericap" src="data:image/jpeg;base64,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" style="height:30px;width:auto;vertical-align:middle;margin-inline-end:10px;border-radius:4px;background:#fff;padding:2px">طفايات الحريق — فحص وإضافة <span class="ver">v5.1</span></header>
 
 <!-- ===== شاشة القفل: مفيش أي بيانات قبل الرمز ===== -->
 <div id="lock">
@@ -161,6 +196,7 @@
 </div>
 
 <div id="app">
+  <div id="alerts"></div>
   <div class="topbar">
     <span>جلسة مفتوحة</span>
     <button onclick="doLogout()">خروج</button>
@@ -2058,11 +2094,84 @@ function doUnlock() {
   });
 }
 
+/* ===== تنبيهات فحص بافاريا: بتظهر أول ما التطبيق يفتح ===== */
+var ALERT_DOT = { overdue: '#C62828', w1: '#E64A19', w2: '#EF9A00', w3: '#D4A800', note: '#2F80C4' };
+var ALERT_LBL = {
+  overdue: 'فات موعد فحص بافاريا',
+  w1: 'باقي أسبوع على فحص بافاريا',
+  w2: 'باقي أسبوعين على فحص بافاريا',
+  w3: 'باقي ٣ أسابيع على فحص بافاريا',
+  note: 'تنبيه مبكر: فحص بافاريا خلال شهر'
+};
+function alertLevel(days) {
+  if (days < 0) return 'overdue';
+  if (days <= 7) return 'w1';
+  if (days <= 14) return 'w2';
+  if (days <= 21) return 'w3';
+  return 'note';
+}
+function checkAlerts() {
+  call('getAlerts', [TOKEN]).then(function (d) { renderAlerts(d || {}); })
+    .catch(function () { /* التنبيه مش حرج — لو النداء فشل ما نعطّلش الشغل */ });
+}
+function renderAlerts(d) {
+  var box = document.getElementById('alerts');
+  if (!box) return;
+  var items = (d && d.items) || [];
+  if (!items.length) { box.innerHTML = ''; return; }
+  var top = items[0];
+  var lvl = top.level || alertLevel(top.days);
+  var n = items.length;
+  box.innerHTML = '<div class="alb lvl-' + lvl + '" onclick="toggleAlertList()">'
+    + '<span class="dot"></span>'
+    + '<span class="grow">' + ALERT_LBL[lvl] + ' — ' + n + (n === 1 ? ' طفاية' : ' طفايات') + '</span>'
+    + '<span class="more">اعرض القائمة</span></div>'
+    + '<div id="alertList">' + items.map(function (it) {
+      var l = it.level || alertLevel(it.days);
+      var dd = it.days < 0 ? ('فات ' + Math.abs(it.days) + ' يوم')
+             : (it.days === 0 ? 'النهاردة' : ('باقي ' + it.days + ' يوم'));
+      return '<div class="row ' + l + '"><span class="dot" style="background:' + ALERT_DOT[l] + '"></span>'
+        + '<span class="cd">' + it.code + '</span><span>' + (it.location || '') + '</span>'
+        + '<span class="dd">' + dd + '</span>'
+        + '<button type="button" class="fixb" onclick="openAlertFix(\'' + it.code + '\')">تم الفحص</button></div>';
+    }).join('') + '</div>';
+}
+var AFCODE = '';
+function openAlertFix(code) {
+  AFCODE = code;
+  document.getElementById('afWho').textContent = 'الطفاية: ' + code;
+  var d = new Date();
+  var iso = d.getFullYear() + '-' + ('0' + (d.getMonth() + 1)).slice(-2) + '-' + ('0' + d.getDate()).slice(-2);
+  document.getElementById('afDate').value = iso;
+  document.getElementById('afWhy').value = '';
+  document.getElementById('afErr').textContent = '';
+  document.getElementById('alertFix').style.display = 'block';
+}
+function closeAlertFix() { document.getElementById('alertFix').style.display = 'none'; }
+function saveAlertFix() {
+  var why = String(document.getElementById('afWhy').value || '').trim();
+  var dt = String(document.getElementById('afDate').value || '').trim();
+  var err = document.getElementById('afErr');
+  if (dt === '') { err.textContent = 'اختار تاريخ الفحص.'; return; }
+  if (why.length < 3) { err.textContent = 'اكتب سبب أو ملاحظات الفحص (3 حروف على الأقل).'; return; }
+  err.textContent = '';
+  call('resolveAlert', [TOKEN, { code: AFCODE, date: dt, why: why }]).then(function (r) {
+    closeAlertFix();
+    flash('ok', 'اتسجل فحص بافاريا للطفاية ' + AFCODE + ' — الفحص الجاي ' + ((r && r.next) || ''));
+    checkAlerts();
+  }).catch(function (e) { err.textContent = errText(e); });
+}
+function toggleAlertList() {
+  var l = document.getElementById('alertList');
+  if (l) l.classList.toggle('open');
+}
+
 function openApp() {
   document.getElementById('lock').style.display = 'none';
   document.getElementById('app').style.display = 'block';
   loadAreas(function () {
     loadProgress(true);
+    checkAlerts();
     if (!PREFILL) return;
     var area = String(PREFILL).split('-')[0].toUpperCase();
     var fa = document.getElementById('feArea');
@@ -2812,6 +2921,18 @@ function demoCall(fn, args) {
     var DEMO_UNIT = { code: 'HALL-05', area: 'HALL', areaName: 'الصالة (وصالة اربورج)', location: 'أمام ماكينة SSM 038', type: 'بودرة ABC', size: '6 كجم', lastResult: DEMO_STATUS.lastResult, status: DEMO_STATUS.status, lastAt: '2026-11-30 15:15' };
     if (fn === 'verifyPin') return args[0] === '1234' ? res({ token: 'demo-token-0000000000000000', ttl: 21600 }) : rej(new Error('AUTH'));
     if (fn === 'verifyAdmin') return args[1] === 'admin1234' ? res({ adminToken: 'demo-admin-token-000000000000', ttl: 1800 }) : rej(new Error('ADM'));
+    if (fn === 'resolveAlert') { var a1 = args[1] || {}; return res({ ok: true, code: a1.code, last: a1.date, next: a1.date }); }
+    if (fn === 'getAlerts') {
+      var dz = new Date(); dz.setHours(0, 0, 0, 0);
+      var mk = function (c, loc, k) {
+        var d2 = new Date(dz.getTime() + k * 86400000);
+        return { code: c, location: loc, days: k, next: d2.toISOString().slice(0, 10),
+                 level: k < 0 ? 'overdue' : (k <= 7 ? 'w1' : (k <= 14 ? 'w2' : (k <= 21 ? 'w3' : 'note'))) };
+      };
+      return res({ today: '', total: 4, counts: {},
+        items: [mk('HALL-01', 'أمام ماكينة SSM 038', -2), mk('TUN-03', 'مدخل النفق', 5),
+                mk('PRT-07', 'جوار ماكينة الطباعة', 13), mk('WH-02', 'رف المخزن أ', 27)] });
+    }
     if (fn === 'getMonthProgress') {
       var plan = [
         ['HALL', 'الصالة (وصالة اربورج)', 23, 7],
@@ -3063,5 +3184,20 @@ function gotCode(text) {
   feHint();
 })();
 </script>
+<div id="alertFix">
+  <div class="box">
+    <h3>تسجيل فحص بافاريا</h3>
+    <p id="afWho"></p>
+    <label class="req">تاريخ الفحص</label>
+    <input id="afDate" type="date">
+    <label class="req">السبب / الملاحظات</label>
+    <textarea id="afWhy" rows="3" maxlength="200" placeholder="مثال: تم الفحص في مخزن بافاريا والنتيجة سليمة"></textarea>
+    <div id="afErr" class="hint err"></div>
+    <div class="acts">
+      <button type="button" class="save" onclick="saveAlertFix()">حفظ وقفل التنبيه</button>
+      <button type="button" class="cancel" onclick="closeAlertFix()">إلغاء</button>
+    </div>
+  </div>
+</div>
 </body>
 </html>
